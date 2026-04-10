@@ -1,0 +1,131 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Color Guess Game</title>
+
+    <style>
+      body {
+        text-align: center;
+        font-family: Arial;
+        background: #f2f2f2;
+      }
+
+      h1 {
+        background: #333;
+        color: white;
+        padding: 15px;
+      }
+
+      #colorCode {
+        font-size: 28px;
+        margin: 20px;
+      }
+
+      .container {
+        width: 420px;
+        margin: auto;
+      }
+
+      .box {
+        width: 120px;
+        height: 120px;
+        display: inline-block;
+        margin: 10px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      #message {
+        font-size: 22px;
+        margin-top: 20px;
+        font-weight: bold;
+      }
+
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        margin-top: 20px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Color Guess Game</h1>
+
+    <h2 id="colorCode"></h2>
+
+    <div class="container">
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+    </div>
+
+    <h2 id="message"></h2>
+
+    <button onclick="startGame()">New Game</button>
+
+    <script>
+      let boxes = document.querySelectorAll(".box");
+      let colorCode = document.getElementById("colorCode");
+      let message = document.getElementById("message");
+
+      let colors = [];
+      let correctColor;
+
+      function randomColor() {
+        let r = Math.floor(Math.random() * 256);
+        let g = Math.floor(Math.random() * 256);
+        let b = Math.floor(Math.random() * 256);
+        return "rgb(" + r + ", " + g + ", " + b + ")";
+      }
+
+      function generateColors() {
+        colors = [];
+        for (let i = 0; i < 6; i++) {
+          colors.push(randomColor());
+        }
+      }
+
+      function pickColor() {
+        let random = Math.floor(Math.random() * colors.length);
+        return colors[random];
+      }
+
+      function startGame() {
+        generateColors();
+
+        correctColor = pickColor();
+
+        colorCode.textContent = correctColor;
+
+        message.textContent = "";
+
+        for (let i = 0; i < boxes.length; i++) {
+          boxes[i].style.backgroundColor = colors[i];
+
+          boxes[i].onclick = function () {
+            let clicked = this.style.backgroundColor;
+
+            if (clicked.replace(/ /g, "") === correctColor.replace(/ /g, "")) {
+              message.textContent = "Correct!";
+
+              for (let j = 0; j < boxes.length; j++) {
+                boxes[j].style.backgroundColor = correctColor;
+              }
+            } else {
+              this.style.backgroundColor = "#f2f2f2";
+
+              message.textContent = "Try Again";
+            }
+          };
+        }
+      }
+
+      startGame();
+    </script>
+  </body>
+</html>
